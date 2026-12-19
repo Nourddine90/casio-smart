@@ -8,164 +8,181 @@
 <meta name="theme-color" content="#111111">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#111;color:#fff;padding:14px;text-align:center}
-.main{background:#d7e6b0;color:#111;border-radius:24px;padding:18px 10px;max-width:460px;margin:auto}
-.top{display:flex;justify-content:space-between;font-weight:bold;font-size:14px}
-#clock{font-size:64px;font-weight:bold;direction:ltr;line-height:1.1}
-#date{font-size:19px;font-weight:bold}
-#state{margin-top:6px}
-.countries{display:flex;gap:8px;max-width:460px;margin:14px auto}
-.countries button{flex:1}
-button{font-size:17px;font-weight:bold;padding:13px;border:none;border-radius:14px;background:#26262a;color:#fff}
-button.active{background:#f5c518;color:#000}
-.cards{display:flex;gap:10px;max-width:460px;margin:auto}
-.card{flex:1;background:#1d1d20;border:1px solid #333;border-radius:18px;padding:14px 6px}
-.card .t{font-size:30px;font-weight:bold;direction:ltr}
-.panel{max-width:460px;margin:16px auto;background:#1a1a1d;border-radius:20px;padding:16px}
-.row{display:flex;gap:8px}
-input{flex:1;font-size:22px;padding:12px;border-radius:14px;border:none;background:#000;color:#fff;text-align:center}
-#setBtn{background:#f5c518;color:#000;padding:13px 24px}
-.alarm{display:flex;justify-content:space-between;align-items:center;background:#26262a;border-radius:14px;padding:10px 14px;margin-top:10px}
-.alarm .time{font-size:24px;font-weight:bold;direction:ltr}
-.del{background:#e53935;padding:9px 18px}
-#ringBox{display:none;max-width:460px;margin:14px auto;background:#3a1414;border:2px solid #e53935;border-radius:20px;padding:16px}
-#stopBtn{background:#e53935;font-size:20px;margin:5px}
-#snoozeBtn{background:#fff;color:#000;margin:5px}
+body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;padding:12px;text-align:center}
+.watch{max-width:460px;margin:auto;background:#1b1b1d;border:2px solid #2c2c2e;border-radius:38px;padding:24px 16px 18px}
+.brand{font-size:34px;font-weight:bold;letter-spacing:7px}
+.sub{color:#f5c518;letter-spacing:3px;font-size:14px;font-weight:bold;margin:4px 0 18px}
+.lcd{background:#d9e7b2;color:#111;border-radius:22px;padding:16px 10px 20px}
+.lcdTop{display:flex;justify-content:space-between;font-weight:bold;font-size:15px}
+#clock{font-size:76px;font-weight:bold;direction:ltr;line-height:1.15}
+#clock small{font-size:34px}
+#date{font-size:24px;font-weight:bold}
+#weekday{font-size:19px;margin-top:4px}
+#state{margin-top:8px;font-size:16px}
+.cards{display:flex;gap:12px;margin:16px 0}
+.card{flex:1;background:#232326;border:1px solid #38383c;border-radius:20px;padding:16px 6px}
+.card .label{color:#f5c518;font-weight:bold}
+.card .value{font-size:29px;font-weight:bold;direction:ltr;margin-top:8px}
+.card .small{color:#bbb;margin-top:5px;font-size:14px}
+.panel{background:#202023;border-radius:22px;padding:18px 14px}
+.panel h2{color:#f5c518;margin:0 0 6px}
+.panel p{color:#ccc;margin:4px 0 14px}
+.row{display:flex;gap:10px}
+input{flex:1;font-size:24px;padding:14px;border-radius:16px;border:1px solid #444;background:#000;color:#fff;text-align:center}
+#setBtn{background:#f5c518;color:#000;font-size:19px;font-weight:bold;padding:14px 26px;border:none;border-radius:16px}
+.alarm{display:flex;justify-content:space-between;align-items:center;background:#2a2a2e;border-radius:16px;padding:12px 14px;margin-top:12px}
+.alarm .time{font-size:26px;font-weight:bold;direction:ltr}
+.alarm .note{color:#bbb;font-size:14px}
+.del{background:#f04444;color:#fff;font-weight:bold;font-size:17px;padding:12px 22px;border:none;border-radius:14px}
+#ringBox{display:none;background:#3a1414;border:2px solid #f04444;border-radius:22px;padding:18px;margin-top:16px}
+#ringBox button{font-size:19px;font-weight:bold;padding:14px 20px;border:none;border-radius:16px;margin:5px}
+#stopBtn{background:#f04444;color:#fff}
+#snoozeBtn{background:#fff;color:#000}
 #status{color:#f5c518;min-height:22px}
-.made{color:#aaa;margin:18px 0 6px}
+.made{color:#aaa;margin-top:20px;line-height:1.7}
 .made b{color:#fff}
 </style>
 </head>
 <body>
+<div class="watch">
+  <div class="brand">CASIO</div>
+  <div class="sub">SMART WATCH • ALARM</div>
 
-<div class="main">
-  <div class="top"><span id="alarmFlag">ALARM OFF</span><span id="mainCountry">🇲🇦 المغرب • رئيسية</span></div>
-  <div id="clock">--:--:--</div>
-  <div id="date"></div>
-  <div id="state">المنبه متوقف</div>
-</div>
-
-<div class="countries">
-  <button data-zone="Africa/Casablanca" data-name="المغرب" data-flag="🇲🇦" class="active">المغرب 🇲🇦</button>
-  <button data-zone="Europe/Madrid" data-name="إسبانيا" data-flag="🇪🇸">إسبانيا 🇪🇸</button>
-  <button data-zone="Europe/Rome" data-name="إيطاليا" data-flag="🇮🇹">إيطاليا 🇮🇹</button>
-</div>
-
-<div class="cards">
-  <div class="card"><div>إسبانيا 🇪🇸</div><div class="t" id="madrid">--:--:--</div><div class="d" data-zone="Europe/Madrid"></div></div>
-  <div class="card"><div>إيطاليا 🇮🇹</div><div class="t" id="rome">--:--:--</div><div class="d" data-zone="Europe/Rome"></div></div>
-</div>
-
-<div class="panel">
-  <h2>⏰ المنبه</h2>
-  <p id="hint">المنبه الجديد سيُسجل بتوقيت: المغرب</p>
-  <div class="row">
-    <input type="time" id="alarmTime">
-    <button id="setBtn">+ ضبط</button>
+  <div class="lcd">
+    <div class="lcdTop"><span id="flag">ALARM OFF</span><span>ساعتك الذكية</span></div>
+    <div id="clock">--:--<small>:--</small></div>
+    <div id="date"></div>
+    <div id="weekday"></div>
+    <div id="state">المنبه متوقف</div>
   </div>
-  <p id="status"></p>
-  <div id="list"></div>
-</div>
 
-<div id="ringBox">
-  <h2>⏰ المنبه يرن الآن</h2>
-  <button id="stopBtn">إيقاف المنبه</button>
-  <button id="snoozeBtn">غفوة 5 دقائق</button>
-</div>
+  <div class="cards">
+    <div class="card">
+      <div class="label">⏰ المنبه القادم</div>
+      <div class="value" id="nextAlarm">--:--</div>
+      <div class="small" id="countdown">لا يوجد منبه</div>
+    </div>
+    <div class="card">
+      <div class="label">🔔 حالة المنبه</div>
+      <div class="value" id="alarmCount">0</div>
+      <div class="small">منبه مضبوط</div>
+    </div>
+  </div>
 
-<div class="made">صنع بحب ❤<br><b>Nourddine Abatal</b></div>
+  <div class="panel">
+    <h2>⏰ المنبه</h2>
+    <p>المنبه الجديد سيُسجل بتوقيت هاتفك تلقائيا</p>
+    <div class="row">
+      <input type="time" id="alarmTime">
+      <button id="setBtn">+ ضبط</button>
+    </div>
+    <p id="status"></p>
+    <div id="list"></div>
+  </div>
+
+  <div id="ringBox">
+    <h2>⏰ المنبه يرن الآن</h2>
+    <button id="stopBtn">إيقاف المنبه</button>
+    <button id="snoozeBtn">غفوة 5 دقائق</button>
+  </div>
+
+  <div class="made">صنع بحب ❤<br><b>Nourddine Abatal</b></div>
+</div>
 
 <script>
-let zone='Africa/Casablanca', countryName='المغرب', flag='🇲🇦';
-let alarms=JSON.parse(localStorage.getItem('alarms')||'[]');
-let ringing=false, audioCtx=null, beepTimer=null, currentAlarm=null;
-const $=id=>document.getElementById(id);
+let alarms = JSON.parse(localStorage.getItem('myAlarms') || '[]');
+let ringing = false, audioCtx = null, beepTimer = null, current = null;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
 
-function parts(z){
-  const p=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
-  const g=t=>p.find(x=>x.type===t).value;
-  return {hms:g('hour')+':'+g('minute')+':'+g('second'),hm:g('hour')+':'+g('minute')};
+function save(){ localStorage.setItem('myAlarms', JSON.stringify(alarms)); }
+function targetOf(a){
+  const [h,m] = a.time.split(':').map(Number);
+  const t = new Date(); t.setHours(h,m,0,0);
+  if(t.getTime() <= Date.now()) t.setDate(t.getDate()+1);
+  return t;
 }
-function dateText(z){
-  return new Intl.DateTimeFormat('ar-MA',{timeZone:z,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
-}
-function save(){localStorage.setItem('alarms',JSON.stringify(alarms));}
 function render(){
-  $('list').innerHTML=alarms.map((a,i)=>
-    `<div class="alarm"><button class="del" onclick="delAlarm(${i})">حذف</button>
-     <div><div class="time">⏰ ${a.time}</div><div>${a.flag} ${a.name}</div></div></div>`).join('');
-  $('alarmFlag').textContent=alarms.length?'ALARM ON 🔔':'ALARM OFF';
-  $('state').textContent=alarms.length?('عندك '+alarms.length+' منبه مضبوط'):'المنبه متوقف';
+  $('list').innerHTML = alarms.map((a,i) =>
+    `<div class="alarm">
+       <button class="del" onclick="delAlarm(${i})">حذف</button>
+       <div><div class="time">⏰ ${a.time}</div><div class="note">منبه مفعّل</div></div>
+     </div>`).join('');
+  $('alarmCount').textContent = alarms.length;
+  $('flag').textContent = alarms.length ? 'ALARM ON 🔔' : 'ALARM OFF';
+  $('state').textContent = alarms.length ? 'المنبه مفعّل' : 'المنبه متوقف';
+  if(alarms.length){
+    const next = alarms.map(targetOf).sort((x,y)=>x-y)[0];
+    $('nextAlarm').textContent = pad(next.getHours())+':'+pad(next.getMinutes());
+    const diff = Math.max(0, next - Date.now());
+    const hh = Math.floor(diff/3600000), mm = Math.floor(diff%3600000/60000);
+    $('countdown').textContent = 'بعد ' + hh + ' ساعة و ' + mm + ' دقيقة';
+  } else {
+    $('nextAlarm').textContent = '--:--';
+    $('countdown').textContent = 'لا يوجد منبه';
+  }
 }
-function delAlarm(i){alarms.splice(i,1);save();render();}
+function delAlarm(i){ alarms.splice(i,1); save(); render(); }
 function unlock(){
-  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')audioCtx.resume();
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
 }
 function beep(){
   unlock();
-  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='square';o.frequency.value=950;g.gain.value=0.16;
-  o.connect(g);g.connect(audioCtx.destination);
-  o.start();o.stop(audioCtx.currentTime+0.4);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'square'; o.frequency.value = 950; g.gain.value = 0.16;
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + 0.4);
 }
 function startRinging(a){
-  if(ringing)return;
-  ringing=true;currentAlarm=a;
-  $('ringBox').style.display='block';
-  if(navigator.vibrate)navigator.vibrate([500,250,500,250,500]);
-  beep();beepTimer=setInterval(beep,750);
+  if(ringing) return;
+  ringing = true; current = a;
+  $('ringBox').style.display = 'block';
+  $('ringBox').scrollIntoView({behavior:'smooth'});
+  if(navigator.vibrate) navigator.vibrate([500,250,500,250,500]);
+  beep(); beepTimer = setInterval(beep, 750);
 }
 function stopRinging(remove){
-  ringing=false;clearInterval(beepTimer);
-  $('ringBox').style.display='none';
-  if(navigator.vibrate)navigator.vibrate(0);
-  if(remove&&currentAlarm){
-    alarms=alarms.filter(a=>a!==currentAlarm);save();render();
-  }
-  currentAlarm=null;
+  ringing = false; clearInterval(beepTimer);
+  $('ringBox').style.display = 'none';
+  if(navigator.vibrate) navigator.vibrate(0);
+  if(remove && current) alarms = alarms.filter(a => a !== current);
+  current = null; save(); render();
 }
-document.querySelectorAll('.countries button').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('.countries button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    zone=b.dataset.zone;countryName=b.dataset.name;flag=b.dataset.flag;
-    $('mainCountry').textContent=flag+' '+countryName+' • رئيسية';
-    $('hint').textContent='المنبه الجديد سيُسجل بتوقيت: '+countryName;
-  };
-});
-$('setBtn').onclick=()=>{
-  const v=$('alarmTime').value;
-  if(!v){$('status').textContent='اختر الوقت أولا';return;}
-  unlock();beep();
-  alarms.push({time:v,zone:zone,name:countryName,flag:flag,rung:''});
-  save();render();
-  $('status').textContent='تم ضبط المنبه '+v+' بتوقيت '+countryName;
+$('setBtn').onclick = () => {
+  const v = $('alarmTime').value;
+  if(!v){ $('status').textContent = 'اختر الوقت أولا'; return; }
+  unlock(); beep();
+  alarms.push({time:v, rung:''});
+  save(); render();
+  $('status').textContent = 'تم ضبط المنبه على ' + v + '، اترك التطبيق مفتوحا';
 };
-$('stopBtn').onclick=()=>stopRinging(true);
-$('snoozeBtn').onclick=()=>{
-  const a=currentAlarm;stopRinging(false);
-  if(a){a.rung='snooze-'+Date.now();
-    const t=new Date(Date.now()+5*60000);
-    a.time=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
-    a.zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-    save();render();}
-  $('status').textContent='غفوة 5 دقائق';
+$('stopBtn').onclick = () => stopRinging(true);
+$('snoozeBtn').onclick = () => {
+  const a = current; stopRinging(false);
+  if(a){
+    const t = new Date(Date.now() + 5*60000);
+    a.time = pad(t.getHours()) + ':' + pad(t.getMinutes());
+    a.rung = '';
+    save(); render();
+  }
+  $('status').textContent = 'غفوة: سيرن بعد 5 دقائق';
 };
-setInterval(()=>{
-  $('clock').textContent=parts(zone).hms;
-  $('date').textContent=dateText(zone);
-  $('madrid').textContent=parts('Europe/Madrid').hms;
-  $('rome').textContent=parts('Europe/Rome').hms;
-  document.querySelectorAll('.d').forEach(e=>e.textContent=dateText(e.dataset.zone));
-  const today=new Date().toDateString();
-  alarms.forEach(a=>{
-    const key=today+' '+a.time+' '+a.zone;
-    if(parts(a.zone).hm===a.time&&a.rung!==key){a.rung=key;save();startRinging(a);}
+setInterval(() => {
+  const now = new Date();
+  $('clock').innerHTML = pad(now.getHours()) + ':' + pad(now.getMinutes()) +
+    '<small>:' + pad(now.getSeconds()) + '</small>';
+  $('date').textContent = now.toLocaleDateString('ar-MA',{day:'numeric',month:'long',year:'numeric'});
+  $('weekday').textContent = now.toLocaleDateString('ar-MA',{weekday:'long'});
+  const hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+  const key = now.toDateString() + ' ' + hm;
+  alarms.forEach(a => {
+    if(a.time === hm && a.rung !== key){ a.rung = key; save(); startRinging(a); }
   });
-},300);
+  render();
+}, 500);
 render();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
 </html>
