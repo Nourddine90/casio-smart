@@ -1,12 +1,11 @@
-const CACHE = 'casio-v3';
-self.addEventListener('install', function(e) {
-  e.waitUntil(caches.open(CACHE).then(function(c) {
-    return c.addAll(['./index.html', './manifest.json']);
-  }));
+const CACHE = 'casio-v4';
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./index.html','./manifest.json'])));
   self.skipWaiting();
 });
-self.addEventListener('fetch', function(e) {
-  e.respondWith(caches.match(e.request).then(function(r) {
-    return r || fetch(e.request);
-  }));
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });
