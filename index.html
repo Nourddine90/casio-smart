@@ -3,100 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CASIO SMART WATCH</title>
-<link rel="manifest" href="manifest.json">
+<title>CASIO Smart Watch</title>
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0a0a0a">
-<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<link rel="icon" href="https://placehold.co/512x512/000000/d4af37/png?text=CASIO">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif;padding:15px}
-.watch{width:400px;max-width:100%;background:linear-gradient(145deg,#2b2b2b,#111);border-radius:36px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.8);border:4px solid #000}
+body{background:#0a0a0a;min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:Arial;padding:15px}
+.watch{width:400px;max-width:100%;background:linear-gradient(145deg,#2b2b2b,#111);border-radius:36px;padding:18px;border:4px solid #000}
 .brand{text-align:center;color:#fff;font-weight:900;letter-spacing:6px;font-size:24px}
 .brand span{display:block;font-size:10px;letter-spacing:2px;color:#d4af37;margin-top:2px}
-.main-screen{background:linear-gradient(180deg,#d8e2b0,#c8d6a0);border:5px solid #000;border-radius:18px;padding:16px;margin:14px 0;text-align:center;color:#111}
-.main-screen.ringing{animation:blink .5s infinite}
+.screen{background:linear-gradient(180deg,#d8e2b0,#c8d6a0);border:5px solid #000;border-radius:18px;padding:16px;margin:14px 0;text-align:center;color:#111}
+.screen.ringing{animation:blink .5s infinite}
 @keyframes blink{50%{background:#ffcc00}}
-.top-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
 #clock{font-size:54px;font-weight:900;line-height:1;margin:6px 0}
 #sec{font-size:22px}
 #date{font-size:17px;font-weight:700}
 #day{font-size:14px;color:#333}
-.status{font-size:11px;margin-top:6px;font-weight:700}
+#status{font-size:11px;margin-top:6px;font-weight:700}
 .switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.switch button{background:#222;color:#fff;border:2px solid #444;padding:10px;border-radius:10px;font-weight:800;font-size:13px}
+.switch button{background:#222;color:#fff;border:2px solid #444;padding:10px;border-radius:10px;font-weight:800}
 .switch button.active{background:#d4af37;color:#000;border-color:#d4af37}
 .world{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.world-card{background:#1e1e1e;border:2px solid #333;border-radius:14px;padding:12px;text-align:center;color:#fff}
-.world-card b{color:#d4af37;font-size:13px}
-.world-card .w-time{font-size:28px;font-weight:900;margin:6px 0}
-.world-card .w-date{font-size:12px;color:#aaa}
-.alarm-box{background:#1e1e1e;border-radius:16px;padding:14px;color:#fff}
-.alarm-box h3{font-size:16px;color:#d4af37;margin-bottom:10px;text-align:center}
-.alarm-zone{text-align:center;font-size:12px;color:#aaa;margin-bottom:8px}
+.card{background:#1e1e1e;border:2px solid #333;border-radius:14px;padding:12px;text-align:center;color:#fff}
+.card b{color:#d4af37;font-size:13px}
+.card .t{font-size:28px;font-weight:900;margin:6px 0}
+.card .d{font-size:12px;color:#aaa}
+.box{background:#1e1e1e;border-radius:16px;padding:14px;color:#fff}
+.box h3{color:#d4af37;text-align:center;margin-bottom:8px}
+#alarmZone{text-align:center;font-size:12px;color:#aaa;margin-bottom:8px}
 .row{display:flex;gap:8px}
 input[type=time]{flex:1;padding:12px;border-radius:10px;border:1px solid #444;background:#000;color:#fff;font-size:18px;text-align:center}
 button{border:none;cursor:pointer;border-radius:10px;font-weight:800}
-.btn-gold{background:#d4af37;color:#000;padding:12px 16px}
-.btn-red{background:#c0392b;color:#fff;padding:14px;width:100%;margin-top:10px;font-size:16px;display:none}
-.btn-off{background:#333;color:#fff;padding:10px;width:100%;margin-top:8px}
+.gold{background:#d4af37;color:#000;padding:12px 16px}
+.red{background:#c0392b;color:#fff;padding:14px;width:100%;margin-top:10px;display:none}
+.off{background:#333;color:#fff;padding:10px;width:100%;margin-top:8px}
 .item{display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;border-radius:10px;margin-top:6px}
-.item small{color:#aaa;font-size:12px;display:block}
+.item small{color:#aaa;display:block}
 .item button{background:#ff4444;color:#fff;padding:6px 10px}
-.footer{text-align:center;color:#888;font-size:11px;margin-top:12px}
-.note{text-align:center;color:#aaa;font-size:12px;margin-top:8px;line-height:1.6}
+.note{text-align:center;color:#aaa;font-size:12px;margin-top:10px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="watch">
-<div class="brand">CASIO<span>SMART WATCH • 3 TIME ZONES • ALARM</span></div>
-<div class="main-screen" id="screen">
-<div class="top-row"><span id="alarmIcon">🔕 ALARM OFF</span><span id="mainLabel">🇲🇦 المغرب • رئيسية</span></div>
+<div class="brand">CASIO<span>SMART WATCH • ALARM</span></div>
+<div class="screen" id="screen">
+<div class="top"><span id="alarmIcon">🔕 ALARM OFF</span><span id="mainLabel">🇲🇦 المغرب</span></div>
 <div id="clock">00:00<span id="sec">:00</span></div>
-<div id="date">--</div>
-<div id="day">---</div>
-<div class="status" id="status">المنبه متوقف</div>
+<div id="date">--</div><div id="day">---</div>
+<div id="status">المنبه متوقف</div>
 </div>
 <div class="switch">
-<button id="btn-MA" onclick="setMain('Africa/Casablanca')" class="active">🇲🇦 المغرب</button>
+<button id="btn-MA" class="active" onclick="setMain('Africa/Casablanca')">🇲🇦 المغرب</button>
 <button id="btn-ES" onclick="setMain('Europe/Madrid')">🇪🇸 إسبانيا</button>
 <button id="btn-IT" onclick="setMain('Europe/Rome')">🇮🇹 إيطاليا</button>
 </div>
 <div class="world">
-<div class="world-card"><b id="label2">🇪🇸 إسبانيا</b><div class="w-time" id="time2">--:--:--</div><div class="w-date" id="date2">---</div></div>
-<div class="world-card"><b id="label3">🇮🇹 إيطاليا</b><div class="w-time" id="time3">--:--:--</div><div class="w-date" id="date3">---</div></div>
+<div class="card"><b id="label2"></b><div class="t" id="time2"></div><div class="d" id="date2"></div></div>
+<div class="card"><b id="label3"></b><div class="t" id="time3"></div><div class="d" id="date3"></div></div>
 </div>
-<div class="alarm-box">
+<div class="box">
 <h3>⏰ المنبه</h3>
-<div class="alarm-zone" id="alarmZone">سيتم تسجيل المنبه الجديد بتوقيت: المغرب</div>
-<div class="row">
-<input type="time" id="alarmTime" value="07:00">
-<button class="btn-gold" onclick="addAlarm()">+ ضبط</button>
-</div>
+<div id="alarmZone"></div>
+<div class="row"><input type="time" id="alarmTime" value="07:00"><button class="gold" onclick="addAlarm()">+ ضبط</button></div>
 <div id="list"></div>
-<button class="btn-off" onclick="testSound()">🔊 تجربة الصوت</button>
-<button class="btn-red" id="stopBtn" onclick="stopAlarm()">⏹ إيقاف المنبه</button>
+<button class="off" onclick="testSound()">🔊 تجربة الصوت</button>
+<button class="red" id="stopBtn" onclick="stopAlarm()">⏹ إيقاف المنبه</button>
 </div>
-<div class="note">كل منبه مسجل مع دولته، ويرن في وقت دولته فقط.<br>يعمل بلا إنترنت بعد تثبيته كتطبيق.</div>
-<div class="footer">CASIO SMART</div>
+<div class="note">كل منبه مسجل مع دولته ويرن في وقتها.<br>يعمل بلا إنترنت بعد التثبيت.</div>
 </div>
 <script>
-const ZONES={'Africa/Casablanca':{flag:'🇲🇦',name:'المغرب',short:'MA'},'Europe/Madrid':{flag:'🇪🇸',name:'إسبانيا',short:'ES'},'Europe/Rome':{flag:'🇮🇹',name:'إيطاليا',short:'IT'}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
+const ZONES={'Africa/Casablanca':{f:'🇲🇦',n:'المغرب',s:'MA'},'Europe/Madrid':{f:'🇪🇸',n:'إسبانيا',s:'ES'},'Europe/Rome':{f:'🇮🇹',n:'إيطاليا',s:'IT'}};
 let mainZone=localStorage.getItem('casio_main')||'Africa/Casablanca';
-let alarms=JSON.parse(localStorage.getItem('casio_alarms_v2')||'[]');
-let ringing=false,audioCtx=null,beepInterval=null;
-function setMain(tz){mainZone=tz;localStorage.setItem('casio_main',tz);document.querySelectorAll('.switch button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+ZONES[tz].short).classList.add('active');document.getElementById('mainLabel').textContent=ZONES[tz].flag+' '+ZONES[tz].name+' • رئيسية';document.getElementById('alarmZone').textContent='سيتم تسجيل المنبه الجديد بتوقيت: '+ZONES[tz].name;let o=Object.keys(ZONES).filter(z=>z!==mainZone);document.getElementById('label2').textContent=ZONES[o[0]].flag+' '+ZONES[o[0]].name;document.getElementById('label3').textContent=ZONES[o[1]].flag+' '+ZONES[o[1]].name;tick();}
-function save(){localStorage.setItem('casio_alarms_v2',JSON.stringify(alarms));render();}
-function render(){let el=document.getElementById('list');el.innerHTML=alarms.length?alarms.map((a,i)=>`<div class="item"><div><b>⏰ ${a.time}</b><small>${ZONES[a.zone].flag} ${ZONES[a.zone].name}</small></div><button onclick="delAlarm(${i})">حذف</button></div>`).join(''):'<p style="text-align:center;color:#888;font-size:13px;margin-top:8px">لا يوجد منبه.</p>';document.getElementById('alarmIcon').textContent=alarms.length?'🔔 ALARM ON':'🔕 ALARM OFF';document.getElementById('status').textContent=alarms.length?'منبهات مسجلة: '+alarms.length:'المنبه متوقف';}
-function addAlarm(){let v=document.getElementById('alarmTime').value;if(!v)return;if(alarms.some(a=>a.time===v&&a.zone===mainZone)){alert('هذا المنبه موجود');return;}alarms.push({time:v,zone:mainZone});save();alert('تم تسجيل المنبه على '+v+' بتوقيت '+ZONES[mainZone].name);}
+let alarms=JSON.parse(localStorage.getItem('casio_alarms')||'[]');
+let ringing=false,ctx=null,timer=null;
+function setMain(z){mainZone=z;localStorage.setItem('casio_main',z);document.querySelectorAll('.switch button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+ZONES[z].s).classList.add('active');document.getElementById('mainLabel').textContent=ZONES[z].f+' '+ZONES[z].n+' • رئيسية';document.getElementById('alarmZone').textContent='المنبه الجديد سيُسجل بتوقيت: '+ZONES[z].n;let o=Object.keys(ZONES).filter(x=>x!==z);label2.textContent=ZONES[o[0]].f+' '+ZONES[o[0]].n;label3.textContent=ZONES[o[1]].f+' '+ZONES[o[1]].n;tick();}
+function save(){localStorage.setItem('casio_alarms',JSON.stringify(alarms));render();}
+function render(){list.innerHTML=alarms.length?alarms.map((a,i)=>'<div class="item"><div><b>⏰ '+a.time+'</b><small>'+ZONES[a.zone].f+' '+ZONES[a.zone].n+'</small></div><button onclick="delAlarm('+i+')">حذف</button></div>').join(''):'<p style="text-align:center;color:#888;margin-top:8px">لا يوجد منبه</p>';alarmIcon.textContent=alarms.length?'🔔 ALARM ON':'🔕 ALARM OFF';status.textContent=alarms.length?'منبهات مسجلة: '+alarms.length:'المنبه متوقف';}
+function addAlarm(){let v=alarmTime.value;if(!v)return;if(alarms.some(a=>a.time===v&&a.zone===mainZone)){alert('موجود');return;}alarms.push({time:v,zone:mainZone});save();alert('تم: '+v+' بتوقيت '+ZONES[mainZone].n);}
 function delAlarm(i){alarms.splice(i,1);save();}
-function beep(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=2000;o.type='square';g.gain.value=0.25;o.start();o.stop(audioCtx.currentTime+0.18);}
-function startRing(a){if(ringing)return;ringing=true;document.getElementById('screen').classList.add('ringing');document.getElementById('stopBtn').style.display='block';document.getElementById('status').textContent='🔔 منبه '+ZONES[a.zone].name+' يرن الآن '+a.time;if(navigator.vibrate)navigator.vibrate([400,200,400,200,400]);beep();beepInterval=setInterval(beep,700);}
-function stopAlarm(){ringing=false;clearInterval(beepInterval);document.getElementById('screen').classList.remove('ringing');document.getElementById('stopBtn').style.display='none';if(navigator.vibrate)navigator.vibrate(0);render();}
-function testSound(){beep();setTimeout(beep,300);alert('هل سمعت الصوت؟');}
-function fmtTime(tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}
-function fmtDate(tz){return new Intl.DateTimeFormat('ar-MA',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(new Date());}
-function tick(){let now=new Date(),p=fmtTime(mainZone).split(':');document.getElementById('clock').innerHTML=p[0]+':'+p[1]+'<span id="sec">:'+p[2]+'</span>';document.getElementById('date').textContent=new Intl.DateTimeFormat('ar-MA',{timeZone:mainZone,day:'numeric',month:'long',year:'numeric'}).format(now);document.getElementById('day').textContent=fmtDate(mainZone);let o=Object.keys(ZONES).filter(z=>z!==mainZone);document.getElementById('time2').textContent=fmtTime(o[0]);document.getElementById('date2').textContent=fmtDate(o[0]);document.getElementById('time3').textContent=fmtTime(o[1]);document.getElementById('date3').textContent=fmtDate(o[1]);if(!ringing){for(let a of alarms){let t=fmtTime(a.zone).split(':');if(t[2]==='00'&&t[0]+':'+t[1]===a.time){startRing(a);break;}}}}
-setMain(mainZone);setInterval(tick,1000);tick();render();
+function beep(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=2000;o.type='square';g.gain.value=.25;o.start();o.stop(ctx.currentTime+.18);}
+function startRing(a){if(ringing)return;ringing=true;screen.classList.add('ringing');stopBtn.style.display='block';status.textContent='🔔 منبه '+ZONES[a.zone].n+' '+a.time;if(navigator.vibrate)navigator.vibrate([400,200,400]);beep();timer=setInterval(beep,700);}
+function stopAlarm(){ringing=false;clearInterval(timer);screen.classList.remove('ringing');stopBtn.style.display='none';render();}
+function testSound(){beep();setTimeout(beep,300);}
+function ft(z){return new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}
+function fd(z){return new Intl.DateTimeFormat('ar-MA',{timeZone:z,weekday:'long',day:'numeric',month:'long'}).format(new Date());}
+function tick(){let p=ft(mainZone).split(':');clock.innerHTML=p[0]+':'+p[1]+'<span id="sec">:'+p[2]+'</span>';date.textContent=new Intl.DateTimeFormat('ar-MA',{timeZone:mainZone,day:'numeric',month:'long',year:'numeric'}).format(new Date());day.textContent=fd(mainZone);let o=Object.keys(ZONES).filter(x=>x!==mainZone);time2.textContent=ft(o[0]);date2.textContent=fd(o[0]);time3.textContent=ft(o[1]);date3.textContent=fd(o[1]);if(!ringing)for(let a of alarms){let t=ft(a.zone).split(':');if(t[2]==='00'&&t[0]+':'+t[1]===a.time){startRing(a);break;}}}
+setMain(mainZone);setInterval(tick,1000);render();
 </script>
 </body>
 </html>
